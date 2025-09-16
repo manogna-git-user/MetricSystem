@@ -1,0 +1,52 @@
+@model MetricSystemNew.Models.MetricModel
+
+@{
+    ViewData["Title"] = "Convert Fahrenheit to Celsius";
+}
+
+<h2 class="my-3">Convert Fahrenheit to Celsius</h2>
+
+<form asp-controller="Metric" asp-action="Fahrenheit" method="post" class="mb-3" id="convForm">
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label asp-for="Fahrenheit" class="form-label">Fahrenheit</label>
+        <input asp-for="Fahrenheit" id="Fahrenheit" class="form-control" type="number" step="any" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Celsius</label>
+        <input class="form-control" id="Celsius" type="number" step="any"
+               value="@(Model?.Celsius?.ToString() ?? string.Empty)" readonly />
+    </div>
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary" id="btnConvert">Convert</button>
+
+        <!-- changed to type="button" and given an id for JS handling -->
+        <button type="button" class="btn btn-outline-secondary" id="btnClear">Clear</button>
+    </div>
+</form>
+
+@section Scripts {
+<script>
+    (function () {
+        const fahrenheitInput = document.getElementById('Fahrenheit');
+        const celsiusInput = document.getElementById('Celsius');
+        const clearBtn = document.getElementById('btnClear');
+
+        clearBtn.addEventListener('click', function () {
+            // Clear both fields (this will also visually clear the readonly Celsius)
+            fahrenheitInput.value = '';
+            celsiusInput.value = '';
+
+            // move focus back to Fahrenheit for convenience
+            fahrenheitInput.focus();
+
+            // Optional: if you also want to clear any validation errors or server-bound state,
+            // you can optionally reload the page via GET:
+            // window.location.href = '@Url.Action("Fahrenheit","Metric")';
+        });
+    })();
+</script>
+}
